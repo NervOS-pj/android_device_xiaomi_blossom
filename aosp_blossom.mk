@@ -19,7 +19,6 @@ $(call inherit-product, vendor/aosp/config/common_full_phone.mk)
 -include vendor/lineage-priv/keys/keys.mk
 
 scr_resolution := 720 
-TARGET_BOOT_ANIMATION_RES :- 720
 
 PRODUCT_NAME := aosp_blossom
 PRODUCT_DEVICE := blossom
