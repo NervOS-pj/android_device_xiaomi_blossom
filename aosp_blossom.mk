@@ -12,17 +12,26 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/non_ab_device.mk)
 # Inherit from device makefile.
 $(call inherit-product, device/xiaomi/blossom/device.mk)
 
-# Inherit some common YAAP stuff.
-$(call inherit-product, vendor/yaap/config/common_full_phone.mk)
+# Inherit some common aosp stuff.
+$(call inherit-product, vendor/aosp/config/common_full_phone.mk)
 
 # include private signing keys
--include vendor/niigo-priv/keys/keys.mk
+-include vendor/lineage-priv/keys/keys.mk
 
-scr_resolution := 720
+scr_resolution := 720 
+TARGET_BOOT_ANIMATION_RES :- 720
 
-PRODUCT_NAME := yaap_blossom
+PRODUCT_NAME := aosp_blossom
 PRODUCT_DEVICE := blossom
 PRODUCT_MANUFACTURER := Xiaomi
 PRODUCT_BRAND := Redmi
 
 PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
+
+# PRODUCT BUILD PROP OVERRIDES
+PRODUCT_BUILD_PROP_OVERRIDES += \
+    BuildDesc="blossom-userdebug 14 AP2A.240905.003 202612 release-keys" \
+    BuildFingerprint=Xiaomi/blossom/blossom:14/AP2A.240905.003/eng.fiyuu.202612:userdebug/release-keys
+
+MAINTAINER := fiyuu | フィユー
+TARGET_FACE_UNLOCK_SUPPORTED := false
